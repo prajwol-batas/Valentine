@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background-color: #ffb6c1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Georgia', serif;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: fixed;
+            font-size: 1.5rem;
+            color: #ff1744;
+            pointer-events: none;
+            opacity: 0.7;
+            animation: floatUp 4s linear forwards;
+            z-index: -1;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .valentine-box {
+            background-color: white;
+            padding: 40px 60px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            text-align: center;
+        }
+
+        .cat-img {
+            width: 200px;
+            height: auto;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        #name-display {
+            color: #ff1744;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .valentine-box h1 {
+            color: #d81b60;
+            font-size: 2rem;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        .yes-btn {
+            background-color: #ff1744;
+            color: white;
+        }
+
+        .no-btn {
+            background-color: #ff80ab;
+            color: white;
+        }
+
+        .mind-blow-gif {
+            width: 300px;
+            height: auto;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            pointer-events: none;
+            animation: confettiFall 3s linear forwards;
+            z-index: 1000;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Tablet */
+        @media (max-width: 768px) {
+            .valentine-box {
+                padding: 30px 40px;
+                margin: 20px;
+            }
+
+            .cat-img {
+                width: 150px;
+            }
+
+            #name-display {
+                font-size: 1.3rem;
+            }
+
+            .valentine-box h1 {
+                font-size: 1.5rem;
+                margin-bottom: 20px;
+            }
+
+            button {
+                padding: 10px 25px;
+                font-size: 1rem;
+            }
+
+            .mind-blow-gif {
+                width: 250px;
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 480px) {
+            .valentine-box {
+                padding: 25px 20px;
+                margin: 15px;
+                border-radius: 15px;
+            }
+
+            .cat-img {
+                width: 120px;
+            }
+
+            #name-display {
+                font-size: 1.1rem;
+            }
+
+            .valentine-box h1 {
+                font-size: 1.2rem;
+                margin-bottom: 15px;
+            }
+
+            .buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            button {
+                padding: 12px 40px;
+                font-size: 1rem;
+            }
+
+            .mind-blow-gif {
+                width: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="valentine-box">
+        <img src="cute-cat.jfif" alt="Cute Cat" class="cat-img">
+        <h2 id="name-display"></h2>
+        <h1>Do you want to be my Valentine?</h1>
+        <div class="buttons">
+            <button class="yes-btn">Yes</button>
+            <button class="no-btn">No</button>
+        </div>
+    </div>
+
+    <script>
+        // ========== EDIT NAME HERE ==========
+        const NAME = "Kripa Shakya";
+        // ====================================
+
+        document.getElementById('name-display').textContent = NAME;
+
+        function createConfetti() {
+            const colors = ['#ff1744', '#ff80ab', '#ff4081', '#f50057', '#ffb6c1', '#fff'];
+            for (let i = 0; i < 150; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.classList.add('confetti');
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.top = '-10px';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                    confetti.style.width = (Math.random() * 10 + 5) + 'px';
+                    confetti.style.height = (Math.random() * 10 + 5) + 'px';
+                    document.body.appendChild(confetti);
+
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 20);
+            }
+        }
+
+        document.querySelector('.yes-btn').addEventListener('click', function() {
+            document.querySelector('.valentine-box').innerHTML = `
+                <h1>She said YES!</h1>
+                <img src="mind-blow.gif" alt="Mind Blown" class="mind-blow-gif">
+            `;
+            createConfetti();
+        });
+
+        const noBtn = document.querySelector('.no-btn');
+        noBtn.style.position = 'relative';
+        noBtn.style.transition = 'transform 0.2s ease-out';
+
+        let offsetX = 0;
+        let offsetY = 0;
+
+        function moveButton(clientX, clientY) {
+            const rect = noBtn.getBoundingClientRect();
+            const btnCenterX = rect.left + rect.width / 2;
+            const btnCenterY = rect.top + rect.height / 2;
+
+            const deltaX = clientX - btnCenterX;
+            const deltaY = clientY - btnCenterY;
+
+            offsetX -= deltaX * 0.5;
+            offsetY -= deltaY * 0.5;
+
+            // Keep it from going too far
+            offsetX = Math.max(-150, Math.min(150, offsetX));
+            offsetY = Math.max(-100, Math.min(100, offsetY));
+
+            noBtn.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+        }
+
+        noBtn.addEventListener('mousemove', function(e) {
+            moveButton(e.clientX, e.clientY);
+        });
+
+        noBtn.addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            const touch = e.touches[0];
+            moveButton(touch.clientX, touch.clientY);
+        });
+
+        noBtn.addEventListener('touchmove', function(e) {
+            e.preventDefault();
+            const touch = e.touches[0];
+            moveButton(touch.clientX, touch.clientY);
+        });
+
+        // Floating hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.bottom = '-50px';
+            heart.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 4000);
+        }
+
+        setInterval(createHeart, 300);
+    </script>
+</body>
+</html>
